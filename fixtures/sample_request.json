@@ -1,0 +1,27 @@
+{
+  "system": "You are a knowledgeable assistant. Use only the provided context to answer the question.",
+  "query": "How does BM25 rank documents and what are its key parameters?",
+  "chunks": [
+    {
+      "id": "bm25-overview",
+      "text": "BM25 (Best Match 25) is a bag-of-words retrieval function used to rank documents by relevance to a query. It improves on TF-IDF by normalising term frequency and document length."
+    },
+    {
+      "id": "bm25-params",
+      "text": "BM25 has two key parameters: k1 controls term frequency saturation (typically 1.2–2.0) and b controls document length normalisation (typically 0.75). Higher k1 rewards documents that repeat query terms more; b=1 fully normalises length, b=0 ignores it."
+    },
+    {
+      "id": "neural-rankers",
+      "text": "Neural rankers like ColBERT and DPR use dense vector representations instead of sparse term overlap. They often outperform BM25 on semantic similarity tasks but require GPU inference and large model downloads."
+    },
+    {
+      "id": "weather-unrelated",
+      "text": "The weather in Berlin today is partly cloudy with a high of 12 degrees Celsius. Bring an umbrella if you plan to go outside this afternoon."
+    },
+    {
+      "id": "idf-explanation",
+      "text": "Inverse Document Frequency (IDF) down-weights terms that appear in many documents, since they carry less discriminative signal. BM25 uses a smoothed IDF formula to avoid division by zero when a term appears in every document."
+    }
+  ],
+  "budget_tokens": 150
+}
