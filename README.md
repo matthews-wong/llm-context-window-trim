@@ -78,9 +78,34 @@ lists the ids of chunks that did not fit.
 
 ```bash
 python3 -m unittest discover -s tests -v
+# or
+make validate
 ```
 
 All tests run offline against fixture data; no model API key required.
+
+## Eval
+
+```bash
+python3 eval.py
+```
+
+Runs the trimmer on `fixtures/sample_request.json` (5 chunks, 150-token budget,
+BM25 query: *"How does BM25 rank documents and what are its key parameters?"*) and
+prints a results table. Numbers below come from that script on this fixture:
+
+| Metric | Value |
+|---|---|
+| Budget | 150 tokens |
+| Admitted chunks | 2 / 5 |
+| Precision@k | 1.00 |
+| Recall@k | 0.67 |
+| Irrelevant admitted | 0 |
+
+Recall is 0.67 because the third relevant chunk (`idf-explanation`) is out-ranked
+by a less-relevant chunk (`neural-rankers`) under BM25 and both cannot fit in the
+remaining budget — an expected greedy-packer trade-off. All numbers labelled
+FIXTURE (offline BM25 on recorded chunks, no model API).
 
 ## Project structure
 
